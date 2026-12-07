@@ -1,169 +1,1631 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pedro Carneiro Junior</title>
-    <link rel="stylesheet" type="text/css" href="style_v3.css">
-    <style>
-      table, th, td {
-        border-collapse: collapse;
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Carneiro Jr. — Senior Data Engineer &amp; Business Intelligence Specialist</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Pedro Carneiro Jr.: Senior Data Engineer &amp; Business Intelligence Specialist with nearly three decades of experience, pursuing an MSc in AI &amp; Data Engineering at the University of Pisa."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (UI/Body), JetBrains Mono (Metadata/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Early Theme Initialization (prevents flash of incorrect theme before paint) -->
+  <script>
+    (function () {
+      try {
+        const storedTheme = localStorage.getItem('pcj-theme');
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (err) {
+        // Fallback silently to default light theme if storage is restricted
       }
-      th, td {
-        padding: 15px;
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN & Custom Design Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#FAFAFA',
+            ink: '#0F172A',
+            muted: '#475569',
+            navy: {
+              DEFAULT: '#1E3A5F',
+              hover: '#162C49',
+              light: '#2D5282',
+            },
+            gold: {
+              DEFAULT: '#B45309',
+              accent: '#C59B27',
+            },
+            hairline: '#E2E8F0',
+            darkCanvas: '#0B1120',
+            darkSurface: '#111827',
+            darkBorder: '#1E293B',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body
+  id="top"
+  class="bg-canvas text-ink dark:bg-darkCanvas dark:text-slate-100 font-sans antialiased selection:bg-navy/15 selection:text-navy dark:selection:bg-gold-accent/25 dark:selection:text-amber-200 overflow-x-hidden transition-colors duration-200"
+>
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY MINIMAL NAVIGATION BAR                                      -->
+  <!-- ===================================================================== -->
+  <header
+    class="sticky top-0 z-50 bg-canvas/85 dark:bg-darkCanvas/85 backdrop-blur-md border-b border-hairline dark:border-darkBorder transition-colors duration-200"
+  >
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Mark: Monogram Badge "PC" + Name -->
+        <a
+          href="#top"
+          class="group inline-flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+          aria-label="Pedro Carneiro Junior — Back to top"
+        >
+          <span
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-navy text-white font-display font-bold text-sm tracking-tight border border-gold-accent/60 shadow-sm group-hover:bg-navy-hover transition-colors"
+          >
+            PC
+          </span>
+          <span class="font-display font-semibold text-base tracking-tight text-ink dark:text-slate-100">
+            Pedro Carneiro Jr.
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links + Theme Toggle -->
+        <div class="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary Navigation" class="flex items-center gap-1 mr-3">
+            <a
+              href="#about"
+              data-nav-link="about"
+              class="px-3 py-2 text-sm font-medium text-muted dark:text-slate-300 hover:text-navy dark:hover:text-white rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              About
+            </a>
+            <a
+              href="#projects"
+              data-nav-link="projects"
+              class="px-3 py-2 text-sm font-medium text-muted dark:text-slate-300 hover:text-navy dark:hover:text-white rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              Projects
+            </a>
+            <a
+              href="#experience"
+              data-nav-link="experience"
+              class="px-3 py-2 text-sm font-medium text-muted dark:text-slate-300 hover:text-navy dark:hover:text-white rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              Experience
+            </a>
+            <a
+              href="#communication"
+              data-nav-link="communication"
+              class="px-3 py-2 text-sm font-medium text-muted dark:text-slate-300 hover:text-navy dark:hover:text-white rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              Executive Communication
+            </a>
+            <a
+              href="#contact"
+              data-nav-link="contact"
+              class="px-3 py-2 text-sm font-medium text-muted dark:text-slate-300 hover:text-navy dark:hover:text-white rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              Contact
+            </a>
+          </nav>
+
+          <!-- Desktop Theme Toggle -->
+          <button
+            type="button"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            title="Switch color theme"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-hairline dark:border-slate-700 bg-white dark:bg-darkSurface text-muted dark:text-slate-300 hover:text-navy dark:hover:text-amber-300 hover:border-slate-300 dark:hover:border-slate-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+          >
+            <!-- Moon Icon (shown in light mode) -->
+            <svg
+              class="w-4 h-4 block dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg
+              class="w-4 h-4 hidden dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Controls: Theme Toggle + Hamburger Button -->
+        <div class="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-hairline dark:border-slate-700 bg-white dark:bg-darkSurface text-muted dark:text-slate-300 hover:text-navy dark:hover:text-amber-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+          >
+            <svg
+              class="w-4 h-4 block dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              class="w-4 h-4 hidden dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu-drawer"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-hairline dark:border-slate-700 bg-white dark:bg-darkSurface text-ink dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+          >
+            <!-- Hamburger Icon -->
+            <svg
+              id="menu-icon-open"
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <!-- Close Icon -->
+            <svg
+              id="menu-icon-close"
+              class="w-5 h-5 hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu-drawer"
+      class="hidden md:hidden border-t border-hairline dark:border-darkBorder bg-white dark:bg-darkSurface"
+    >
+      <nav aria-label="Mobile Navigation" class="max-w-5xl mx-auto px-5 py-4 flex flex-col gap-1">
+        <a
+          href="#about"
+          data-mobile-link
+          class="px-3 py-3 text-sm font-medium text-ink dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+        >
+          About
+        </a>
+        <a
+          href="#projects"
+          data-mobile-link
+          class="px-3 py-3 text-sm font-medium text-ink dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+        >
+          Projects
+        </a>
+        <a
+          href="#experience"
+          data-mobile-link
+          class="px-3 py-3 text-sm font-medium text-ink dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+        >
+          Experience
+        </a>
+        <a
+          href="#communication"
+          data-mobile-link
+          class="px-3 py-3 text-sm font-medium text-ink dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+        >
+          Executive Communication
+        </a>
+        <a
+          href="#contact"
+          data-mobile-link
+          class="px-3 py-3 text-sm font-medium text-ink dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+        >
+          Contact
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO & INTEGRATED ABOUT SECTION (#about)                           -->
+    <!-- ===================================================================== -->
+    <section id="about" class="scroll-mt-20 pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl">
+          <!-- Eyebrow Location / Availability Badge -->
+          <div
+            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline dark:border-slate-700 bg-white dark:bg-darkSurface shadow-2xs mb-7"
+          >
+            <span class="w-2 h-2 rounded-full bg-gold-accent shrink-0" aria-hidden="true"></span>
+            <span class="font-mono text-xs font-medium tracking-tight text-muted dark:text-slate-300">
+              Lucca, Italy &bull; Available for Remote &amp; International Travel
+            </span>
+          </div>
+
+          <!-- Primary Name Heading -->
+          <h1
+            class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight text-ink dark:text-white"
+          >
+            Pedro Carneiro Jr.
+          </h1>
+
+          <!-- Lead Role Subtitle -->
+          <p
+            class="mt-4 font-display font-semibold text-lg sm:text-xl leading-snug text-navy dark:text-slate-200"
+          >
+            Senior Data Engineer &amp; Business Intelligence Specialist
+          </p>
+
+          <!-- Concise Integrated Bio -->
+          <p class="mt-5 text-base sm:text-[1.0625rem] leading-relaxed text-muted dark:text-slate-400">
+            Nearly three decades of experience in data architecture, enterprise systems, and
+            analytics&mdash;including 17+ years leading public-sector data governance and
+            reporting&mdash;currently pursuing an MSc (Laurea Magistrale) in Artificial Intelligence
+            and Data Engineering at the University of Pisa. Combines deep domain maturity in SQL,
+            Python, ETL/ELT pipelines, relational/dimensional modeling, and BI platforms (Power BI,
+            Qlik Sense, SAP BusinessObjects) with modern AI-assisted engineering workflows.
+          </p>
+
+          <!-- Action Buttons & GitHub Link -->
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-navy hover:bg-navy-hover dark:bg-slate-100 dark:hover:bg-white text-white dark:text-ink font-medium text-sm shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              Explore Projects
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-hairline dark:border-slate-700 bg-white dark:bg-darkSurface hover:border-navy/40 dark:hover:border-slate-500 text-ink dark:text-slate-100 font-medium text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              Get in Touch
+            </a>
+
+            <a
+              href="https://github.com/pedrokarneiro"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-3 rounded-lg text-sm font-medium text-muted dark:text-slate-300 hover:text-navy dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                />
+              </svg>
+              <span>GitHub</span>
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4-Column "At a Glance" Summary Strip -->
+        <div
+          class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-hairline dark:border-darkBorder rounded-xl bg-white dark:bg-darkSurface overflow-hidden divide-y sm:divide-y-0 sm:grid-flow-row"
+        >
+          <div class="p-5 sm:border-r sm:border-b lg:border-b-0 border-hairline dark:border-darkBorder">
+            <p class="font-display font-bold text-xl text-navy dark:text-white tracking-tight">
+              ~30 Years
+            </p>
+            <p class="mt-1 text-sm text-muted dark:text-slate-400 leading-snug">
+              Data &amp; Enterprise Systems
+            </p>
+          </div>
+
+          <div class="p-5 lg:border-r sm:border-b lg:border-b-0 border-hairline dark:border-darkBorder">
+            <p class="font-display font-bold text-xl text-navy dark:text-white tracking-tight">
+              17+ Years
+            </p>
+            <p class="mt-1 text-sm text-muted dark:text-slate-400 leading-snug">
+              Public-Sector Data Governance (100+ Systems)
+            </p>
+          </div>
+
+          <div class="p-5 sm:border-r border-hairline dark:border-darkBorder">
+            <p class="font-display font-bold text-xl text-navy dark:text-white tracking-tight">
+              MSc Candidate
+            </p>
+            <p class="mt-1 text-sm text-muted dark:text-slate-400 leading-snug">
+              AI &amp; Data Engineering (UniPi)
+            </p>
+          </div>
+
+          <div class="p-5">
+            <p class="font-display font-bold text-xl text-navy dark:text-white tracking-tight">
+              International Delivery
+            </p>
+            <p class="mt-1 text-sm text-muted dark:text-slate-400 leading-snug">
+              Brazil, Italy, USA &amp; Netherlands
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Section Divider -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-hairline dark:bg-darkBorder"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. CURATED PROJECTS SECTION (#projects)                               -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="scroll-mt-20 py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-widest text-gold dark:text-gold-accent font-medium">
+              Engineering &amp; Research Portfolio
+            </p>
+            <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">
+              Selected Projects
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-base text-muted dark:text-slate-400 leading-relaxed">
+              Recent University of Pisa MSc engineering projects and applied systems spanning machine
+              learning pipelines, distributed architectures, and process simulation.
+            </p>
+          </div>
+          <p
+            id="project-count"
+            class="font-mono text-xs text-muted dark:text-slate-400 shrink-0"
+            aria-live="polite"
+          >
+            Showing 6 of 6 projects
+          </p>
+        </div>
+
+        <!-- Interactive Category Filter Pills -->
+        <div
+          id="project-filters"
+          role="group"
+          aria-label="Filter projects by category"
+          class="mt-8 flex flex-wrap gap-2"
+        >
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent bg-navy text-white border-navy dark:bg-slate-100 dark:text-ink dark:border-slate-100"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="ai-ml"
+            aria-pressed="false"
+            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent bg-white text-muted border-hairline hover:border-navy/40 hover:text-ink dark:bg-darkSurface dark:text-slate-300 dark:border-slate-700 dark:hover:border-slate-500 dark:hover:text-white"
+          >
+            AI &amp; Machine Learning
+          </button>
+          <button
+            type="button"
+            data-filter="distributed-data"
+            aria-pressed="false"
+            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent bg-white text-muted border-hairline hover:border-navy/40 hover:text-ink dark:bg-darkSurface dark:text-slate-300 dark:border-slate-700 dark:hover:border-slate-500 dark:hover:text-white"
+          >
+            Distributed &amp; Data Systems
+          </button>
+          <button
+            type="button"
+            data-filter="process-strategy"
+            aria-pressed="false"
+            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent bg-white text-muted border-hairline hover:border-navy/40 hover:text-ink dark:bg-darkSurface dark:text-slate-300 dark:border-slate-700 dark:hover:border-slate-500 dark:hover:text-white"
+          >
+            Process &amp; Strategy
+          </button>
+        </div>
+
+        <!-- Responsive 2-Column Project Grid -->
+        <div id="projects-grid" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Project Card 1 -->
+          <article
+            data-category="distributed-data"
+            class="project-card group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder hover:border-navy/35 dark:hover:border-slate-600 hover:shadow-sm transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-navy/8 text-navy dark:bg-slate-800 dark:text-slate-200 border border-navy/15 dark:border-slate-700"
+                >
+                  Distributed Analytics
+                </span>
+                <span class="font-mono text-xs text-muted dark:text-slate-400">2026</span>
+              </div>
+
+              <h3
+                class="mt-4 font-display font-bold text-lg text-ink dark:text-white group-hover:text-navy dark:group-hover:text-amber-200 transition-colors"
+              >
+                Foot_Stat
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+                Multi-node benchmark evaluating Hadoop MapReduce, Apache Spark, and sequential
+                Python on match event data for high-throughput analytics.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline/80 dark:border-darkBorder">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Apache Spark</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Hadoop MapReduce</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Python</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Flask</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Docker</span>
+              </div>
+
+              <div class="mt-4">
+                <a
+                  href="https://github.com/pedrokarneiro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-navy dark:text-slate-200 hover:text-gold dark:hover:text-gold-accent transition-colors focus:outline-none focus-visible:underline"
+                >
+                  <span>View on GitHub</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 2 -->
+          <article
+            data-category="distributed-data"
+            class="project-card group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder hover:border-navy/35 dark:hover:border-slate-600 hover:shadow-sm transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-navy/8 text-navy dark:bg-slate-800 dark:text-slate-200 border border-navy/15 dark:border-slate-700"
+                >
+                  High-Performance Engine
+                </span>
+                <span class="font-mono text-xs text-muted dark:text-slate-400">2026</span>
+              </div>
+
+              <h3
+                class="mt-4 font-display font-bold text-lg text-ink dark:text-white group-hover:text-navy dark:group-hover:text-amber-200 transition-colors"
+              >
+                CryptoFlash
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+                Polyglot high-frequency trading simulation using Java Spring Boot, Redis Lua
+                scripting, and MongoDB for low-latency concurrent data flows.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline/80 dark:border-darkBorder">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Java Spring Boot</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Redis</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Lua</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">MongoDB</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Docker</span>
+              </div>
+
+              <div class="mt-4">
+                <a
+                  href="https://github.com/pedrokarneiro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-navy dark:text-slate-200 hover:text-gold dark:hover:text-gold-accent transition-colors focus:outline-none focus-visible:underline"
+                >
+                  <span>View on GitHub</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article
+            data-category="distributed-data"
+            class="project-card group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder hover:border-navy/35 dark:hover:border-slate-600 hover:shadow-sm transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-navy/8 text-navy dark:bg-slate-800 dark:text-slate-200 border border-navy/15 dark:border-slate-700"
+                >
+                  Distributed Systems
+                </span>
+                <span class="font-mono text-xs text-muted dark:text-slate-400">2026</span>
+              </div>
+
+              <h3
+                class="mt-4 font-display font-bold text-lg text-ink dark:text-white group-hover:text-navy dark:group-hover:text-amber-200 transition-colors"
+              >
+                Distributed Chat System
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+                Fault-tolerant concurrent messaging architecture engineered with Erlang/OTP,
+                RabbitMQ (AMQP), and Java Spring Boot.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline/80 dark:border-darkBorder">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Erlang/OTP</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">RabbitMQ (AMQP)</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Java Spring Boot</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Distributed Systems</span>
+              </div>
+
+              <div class="mt-4">
+                <a
+                  href="https://github.com/pedrokarneiro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-navy dark:text-slate-200 hover:text-gold dark:hover:text-gold-accent transition-colors focus:outline-none focus-visible:underline"
+                >
+                  <span>View on GitHub</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 4 -->
+          <article
+            data-category="ai-ml"
+            class="project-card group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder hover:border-navy/35 dark:hover:border-slate-600 hover:shadow-sm transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-navy/8 text-navy dark:bg-slate-800 dark:text-slate-200 border border-navy/15 dark:border-slate-700"
+                >
+                  Machine Learning &amp; Predictive Modeling
+                </span>
+                <span class="font-mono text-xs text-muted dark:text-slate-400">2026</span>
+              </div>
+
+              <h3
+                class="mt-4 font-display font-bold text-lg text-ink dark:text-white group-hover:text-navy dark:group-hover:text-amber-200 transition-colors"
+              >
+                HitPredictor-Steam
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+                End-to-end data mining and predictive modeling pipeline on 29,235 Steam game records
+                using Python, PyTorch, Scikit-Learn, XGBoost, PLS-DA, SMOTENC, and SHAP/LIME
+                explainability.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline/80 dark:border-darkBorder">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Python</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">PyTorch</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Scikit-Learn</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">XGBoost</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">SHAP/LIME</span>
+              </div>
+
+              <div class="mt-4">
+                <a
+                  href="https://github.com/pedrokarneiro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-navy dark:text-slate-200 hover:text-gold dark:hover:text-gold-accent transition-colors focus:outline-none focus-visible:underline"
+                >
+                  <span>View on GitHub</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 5 -->
+          <article
+            data-category="distributed-data"
+            class="project-card group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder hover:border-navy/35 dark:hover:border-slate-600 hover:shadow-sm transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-navy/8 text-navy dark:bg-slate-800 dark:text-slate-200 border border-navy/15 dark:border-slate-700"
+                >
+                  Smart IoT &amp; Application Architectures
+                </span>
+                <span class="font-mono text-xs text-muted dark:text-slate-400">2026</span>
+              </div>
+
+              <h3
+                class="mt-4 font-display font-bold text-lg text-ink dark:text-white group-hover:text-navy dark:group-hover:text-amber-200 transition-colors"
+              >
+                Smart Parking Finder System (SPFS) &amp; XpCash
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+                Schema layouts and backend data flows for smart system prototypes (SPFS and XpCash)
+                leveraging NoSQL storage paradigms (MongoDB, Redis) and containerized microservices
+                (Docker).
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline/80 dark:border-darkBorder">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">MongoDB</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Redis</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">NoSQL</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Docker</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Microservices</span>
+              </div>
+
+              <div class="mt-4">
+                <a
+                  href="https://github.com/pedrokarneiro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-navy dark:text-slate-200 hover:text-gold dark:hover:text-gold-accent transition-colors focus:outline-none focus-visible:underline"
+                >
+                  <span>View on GitHub</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 6 -->
+          <article
+            data-category="process-strategy"
+            class="project-card group flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder hover:border-navy/35 dark:hover:border-slate-600 hover:shadow-sm transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-gold dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/50"
+                >
+                  Process Mining &amp; AI
+                </span>
+                <span class="font-mono text-xs text-muted dark:text-slate-400">2026</span>
+              </div>
+
+              <h3
+                class="mt-4 font-display font-bold text-lg text-ink dark:text-white group-hover:text-navy dark:group-hover:text-amber-200 transition-colors"
+              >
+                Modello F24 Process Mining &amp; Bottleneck Simulation
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+                BPMN 2.0 process mapping, Agentic AI maturity architecture, and Python/SimPy
+                discrete-event simulation for Italian SME tax workflows.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-hairline/80 dark:border-darkBorder">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">BPMN 2.0</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Python</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">SimPy</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Process Mining</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">Agentic AI</span>
+              </div>
+
+              <div class="mt-4">
+                <a
+                  href="https://github.com/pedrokarneiro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-navy dark:text-slate-200 hover:text-gold dark:hover:text-gold-accent transition-colors focus:outline-none focus-visible:underline"
+                >
+                  <span>View on GitHub</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Section Divider -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-hairline dark:bg-darkBorder"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. EXPERIENCE, EDUCATION & TECHNICAL STACK (#experience)              -->
+    <!-- ===================================================================== -->
+    <section id="experience" class="scroll-mt-20 py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-gold dark:text-gold-accent font-medium">
+            Track Record &amp; Capabilities
+          </p>
+          <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">
+            Experience, Education &amp; Technical Stack
+          </h2>
+        </div>
+
+        <!-- 2-Column Layout: Left Timeline (7 cols) / Right Technical Competencies (5 cols) -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Timeline -->
+          <div class="lg:col-span-7">
+            <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-muted dark:text-slate-400 mb-6">
+              Professional Experience
+            </h3>
+
+            <ol class="relative border-l border-hairline dark:border-slate-700 ml-2 space-y-8">
+              <!-- Timeline Item 1 -->
+              <li class="pl-6 relative">
+                <span
+                  class="absolute -left-[5.5px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold-accent ring-4 ring-canvas dark:ring-darkCanvas"
+                  aria-hidden="true"
+                ></span>
+                <time class="font-mono text-xs font-medium text-gold dark:text-gold-accent">
+                  2007 &ndash; Present &middot; On Academic Leave
+                </time>
+                <h4 class="mt-1 font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+                  IT Public Executive &amp; Data/Analytics Lead
+                </h4>
+                <p class="text-sm font-medium text-navy dark:text-slate-300 mt-0.5">
+                  State of Goi&aacute;s, Brazil
+                </p>
+                <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-muted dark:text-slate-400 list-disc pl-4">
+                  <li>
+                    Designed and maintained automated data ingestion, ETL workflows, and analytical
+                    reporting using SQL, Python, and Power BI for institutional governance, public
+                    auditing (CGE-GO), and strategic planning.
+                  </li>
+                  <li>
+                    Managed enterprise data models, metadata standards, and technical documentation
+                    across 100+ public-sector systems; recovered a critical legacy business system
+                    through structured reverse engineering, restoring operational continuity and
+                    data integrity.
+                  </li>
+                  <li>
+                    Served as bilingual technical liaison during international institutional
+                    assessments (including IMF/TADAT), translating complex data architectures and
+                    audit findings for international evaluators.
+                  </li>
+                </ul>
+              </li>
+
+              <!-- Timeline Item 2 -->
+              <li class="pl-6 relative">
+                <span
+                  class="absolute -left-[5.5px] top-1.5 w-2.5 h-2.5 rounded-full bg-navy dark:bg-slate-400 ring-4 ring-canvas dark:ring-darkCanvas"
+                  aria-hidden="true"
+                ></span>
+                <time class="font-mono text-xs font-medium text-muted dark:text-slate-400">
+                  1993 &ndash; Present
+                </time>
+                <h4 class="mt-1 font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+                  Independent Data &amp; Technical Consultant
+                </h4>
+                <p class="text-sm font-medium text-navy dark:text-slate-300 mt-0.5">
+                  Remote / International
+                </p>
+                <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-muted dark:text-slate-400 list-disc pl-4">
+                  <li>
+                    Deliver Python and SQL data scripting, analytical automation, and multilingual
+                    technical documentation (English, Portuguese, Italian) for international clients
+                    and technical initiatives.
+                  </li>
+                  <li>
+                    Mentor professionals and students in Python, SQL, relational data modeling, and
+                    programming logic using structured, hands-on methodologies.
+                  </li>
+                  <li>
+                    Develop tailored solutions for small and medium businesses addressing
+                    operational and workflow requirements, providing strategic guidance and data
+                    governance.
+                  </li>
+                </ul>
+              </li>
+
+              <!-- Timeline Item 3 -->
+              <li class="pl-6 relative">
+                <span
+                  class="absolute -left-[5.5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-canvas dark:ring-darkCanvas"
+                  aria-hidden="true"
+                ></span>
+                <time class="font-mono text-xs font-medium text-muted dark:text-slate-400">
+                  1993 &ndash; 2007
+                </time>
+                <h4 class="mt-1 font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+                  Earlier Engineering &amp; International Experience
+                </h4>
+                <p class="text-sm font-medium text-navy dark:text-slate-300 mt-0.5">
+                  Brazil, USA &amp; Netherlands
+                </p>
+                <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-muted dark:text-slate-400 list-disc pl-4">
+                  <li>
+                    <span class="font-medium text-ink dark:text-slate-200">VQS / OneVizion (Remote, USA):</span>
+                    Developed custom SQL, XML, and BI reporting solutions and authored technical
+                    reporting documentation for large-scale telecom rollout tracking (TIM,
+                    Cingular/AT&amp;T, MACTEC).
+                  </li>
+                  <li>
+                    <span class="font-medium text-ink dark:text-slate-200">AgTech, Traceability &amp; Enterprise Projects (Brazil):</span>
+                    Led data modeling, batch ETL/ingestion pipelines, multi-company system scaling,
+                    and cross-border technical coordination (including AgInfoLink integration and
+                    SISBOV workflows).
+                  </li>
+                  <li>
+                    <span class="font-medium text-ink dark:text-slate-200">Buy It Direct NV (Netherlands) &amp; Earlier Roles:</span>
+                    Built reporting and web integrations and maintained enterprise and institutional
+                    data systems across international public and private environments.
+                  </li>
+                </ul>
+              </li>
+            </ol>
+
+            <!-- Compact Academic Foundations Block -->
+            <div
+              class="mt-8 p-5 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder"
+            >
+              <p class="font-mono text-xs uppercase tracking-wider text-muted dark:text-slate-400 font-medium">
+                Education
+              </p>
+              <ul class="mt-3 space-y-2 text-sm leading-relaxed text-ink dark:text-slate-200">
+                <li>
+                  <span class="font-medium">MSc (Laurea Magistrale) in Artificial Intelligence and Data Engineering</span>
+                  <span class="text-muted dark:text-slate-400"> &mdash; Universit&agrave; di Pisa, Italy (2025 &ndash; Expected 2027)</span>
+                </li>
+                <li>
+                  <span class="font-medium">Postgraduate Certificate (Lato Sensu) in Databases</span>
+                  <span class="text-muted dark:text-slate-400"> &mdash; AVM Faculdades Integradas, Brazil (2013)</span>
+                </li>
+                <li>
+                  <span class="font-medium">B.Tech in Data Processing</span>
+                  <span class="text-muted dark:text-slate-400"> &mdash; IUESO, Brazil (1994)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Structured Technical Competencies -->
+          <div class="lg:col-span-5">
+            <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-muted dark:text-slate-400 mb-6">
+              Technical &amp; Core Competencies
+            </h3>
+
+            <div class="space-y-4">
+              <!-- Competency Group 1 -->
+              <div class="p-5 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder">
+                <h4 class="font-display font-bold text-sm text-navy dark:text-white">
+                  Data Engineering &amp; ETL
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-muted dark:text-slate-400">
+                  SQL (PostgreSQL, SQL Server, Oracle, MySQL), Python (Pandas, NumPy, SQLAlchemy),
+                  ETL/ELT Pipelines, Relational &amp; Dimensional Data Modeling, Data Quality,
+                  Metadata Governance, Apache Spark, Apache Hadoop, Apache Airflow, Pentaho Data
+                  Integration.
+                </p>
+              </div>
+
+              <!-- Competency Group 2 -->
+              <div class="p-5 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder">
+                <h4 class="font-display font-bold text-sm text-navy dark:text-white">
+                  Business Intelligence
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-muted dark:text-slate-400">
+                  Power BI, Qlik Sense, SAP BusinessObjects, R / Shiny, Crystal Reports, Executive
+                  KPI &amp; Operational Reporting, Analytical Diagnostics.
+                </p>
+              </div>
+
+              <!-- Competency Group 3 -->
+              <div class="p-5 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder">
+                <h4 class="font-display font-bold text-sm text-navy dark:text-white">
+                  AI &amp; Modern Tooling
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-muted dark:text-slate-400">
+                  NoSQL (MongoDB, Redis, Cassandra), Cloud Computing (AWS, Google Cloud, Azure),
+                  Distributed Systems (Erlang/OTP, RabbitMQ, Java Spring Boot), Machine Learning
+                  &amp; Deep Learning (PyTorch, TensorFlow, Scikit-Learn, XGBoost, Optuna,
+                  FastAPI/Flask), Information Retrieval (Vector Search, TF-IDF, Elasticsearch,
+                  PyTerrier), Process Mining (BPMN 2.0, Event Log Analysis, Process Discovery,
+                  SimPy), Optimization Methods (MATLAB, Convex Optimization), LLM &amp; Prompt
+                  Workflows (RAG, LangChain, Prompt Engineering), Containerization &amp; Version
+                  Control (Docker &amp; Compose, Git/GitHub, Linux/WSL, Mermaid &amp; PlantUML).
+                </p>
+              </div>
+
+              <!-- Competency Group 4 -->
+              <div class="p-5 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder">
+                <h4 class="font-display font-bold text-sm text-navy dark:text-white">
+                  Systems &amp; Architecture
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-muted dark:text-slate-400">
+                  Systems Analysis, Systems Architecture, Requirements Engineering, Design Thinking,
+                  Rapid Prototyping, Legacy System Reverse Engineering.
+                </p>
+              </div>
+
+              <!-- Competency Group 5 -->
+              <div class="p-5 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder">
+                <h4 class="font-display font-bold text-sm text-navy dark:text-white">
+                  Project Management &amp; Governance
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-muted dark:text-slate-400">
+                  Program &amp; Portfolio Management (Nationwide Telecom Rollouts), PMI Standards,
+                  Agile (Scrum, Kanban, Planning Poker, Burndown Charts, Daily Stand-ups),
+                  OpenProject, ProjectLibre, MS Project, Trello, Asana, Notion, Audit &amp;
+                  Compliance Reporting.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Section Divider -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-hairline dark:bg-darkBorder"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. EXECUTIVE & STRATEGIC COMMUNICATION SECTION (#communication)       -->
+    <!-- ===================================================================== -->
+    <section id="communication" class="scroll-mt-20 py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-gold dark:text-gold-accent font-medium">
+            Governance, Advisory &amp; Technical Alignment
+          </p>
+          <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">
+            Executive &amp; Strategic Communication
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-muted dark:text-slate-400 leading-relaxed">
+            Bridging complex data architectures, institutional governance, and international
+            stakeholders through clear technical advisory, multilingual documentation, and hands-on
+            engineering mentoring.
+          </p>
+        </div>
+
+        <!-- 3-Column Horizontal Cards -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: International Liaison & Audit Alignment -->
+          <div class="p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder flex flex-col">
+            <div class="w-10 h-10 rounded-lg bg-navy/8 dark:bg-slate-800 border border-navy/15 dark:border-slate-700 flex items-center justify-center text-navy dark:text-gold-accent">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M8 10h8" />
+                <path d="M8 14h4" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display font-bold text-base text-ink dark:text-white">
+              International Liaison &amp; Audit Alignment
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+              Bilingual technical liaison for international institutional assessments (including
+              IMF/TADAT), translating complex data architectures, compliance frameworks, and audit
+              findings for international evaluators and cross-border stakeholders (EN / PT / IT).
+            </p>
+          </div>
+
+          <!-- Card 2: Technical Documentation & Advisory -->
+          <div class="p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder flex flex-col">
+            <div class="w-10 h-10 rounded-lg bg-navy/8 dark:bg-slate-800 border border-navy/15 dark:border-slate-700 flex items-center justify-center text-navy dark:text-gold-accent">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display font-bold text-base text-ink dark:text-white">
+              Technical Documentation &amp; Advisory
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+              Authoring multilingual technical documentation (English, Portuguese, Italian), BI
+              reporting specifications, and strategic data governance guidance for enterprise and
+              SMB initiatives.
+            </p>
+          </div>
+
+          <!-- Card 3: Mentoring -->
+          <div class="p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder flex flex-col">
+            <div class="w-10 h-10 rounded-lg bg-navy/8 dark:bg-slate-800 border border-navy/15 dark:border-slate-700 flex items-center justify-center text-navy dark:text-gold-accent">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display font-bold text-base text-ink dark:text-white">
+              Mentoring
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted dark:text-slate-400">
+              Hands-on technical mentoring in Python, SQL, relational data modeling, and programming
+              logic for professionals and students using structured, practical methodologies.
+            </p>
+          </div>
+        </div>
+
+        <!-- Inline Language Proficiency Bar -->
+        <div
+          class="mt-8 p-5 sm:p-6 rounded-xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <h3 class="font-display font-semibold text-sm text-ink dark:text-white">
+              Language Proficiency
+            </h3>
+            <span class="font-mono text-xs text-muted dark:text-slate-400">
+              CEFR Reference Framework
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Portuguese -->
+            <div>
+              <div class="flex items-baseline justify-between gap-2 text-sm">
+                <span class="font-medium text-ink dark:text-slate-100">Portuguese (BR)</span>
+                <span class="font-mono text-xs text-gold dark:text-gold-accent">Native</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" aria-hidden="true">
+                <div class="h-full w-full rounded-full bg-navy dark:bg-gold-accent"></div>
+              </div>
+            </div>
+
+            <!-- English -->
+            <div>
+              <div class="flex items-baseline justify-between gap-2 text-sm">
+                <span class="font-medium text-ink dark:text-slate-100">English</span>
+                <span class="font-mono text-xs text-muted dark:text-slate-300">C2 (Fluent)</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" aria-hidden="true">
+                <div class="h-full w-[95%] rounded-full bg-navy dark:bg-gold-accent"></div>
+              </div>
+            </div>
+
+            <!-- Italian -->
+            <div>
+              <div class="flex items-baseline justify-between gap-2 text-sm">
+                <span class="font-medium text-ink dark:text-slate-100">Italian</span>
+                <span class="font-mono text-xs text-muted dark:text-slate-300">B1 (Intermediate)</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" aria-hidden="true">
+                <div class="h-full w-[62%] rounded-full bg-navy/80 dark:bg-gold-accent/80"></div>
+              </div>
+            </div>
+
+            <!-- Spanish -->
+            <div>
+              <div class="flex items-baseline justify-between gap-2 text-sm">
+                <span class="font-medium text-ink dark:text-slate-100">Spanish</span>
+                <span class="font-mono text-xs text-muted dark:text-slate-300">A2 (Elementary)</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" aria-hidden="true">
+                <div class="h-full w-[40%] rounded-full bg-navy/60 dark:bg-gold-accent/60"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CONTACT & LINKS SECTION (#contact)                                 -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="scroll-mt-20 pb-20 sm:pb-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div
+          class="p-7 sm:p-10 rounded-2xl bg-white dark:bg-darkSurface border border-hairline dark:border-darkBorder shadow-2xs"
+        >
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-widest text-gold dark:text-gold-accent font-medium">
+              Contact
+            </p>
+            <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">
+              Let&rsquo;s Connect
+            </h2>
+            <p class="mt-3 text-sm sm:text-base leading-relaxed text-muted dark:text-slate-400">
+              Open to consulting, collaborative projects, and advisory work in data and technology.
+            </p>
+            <p class="mt-2 font-mono text-xs text-muted dark:text-slate-400">
+              Lucca, Italy &mdash; Available for Remote &amp; International Travel.
+            </p>
+          </div>
+
+          <!-- Action Links Row (Inline SVGs — Zero External Icon Dependencies) -->
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <!-- GitHub -->
+            <a
+              href="https://github.com/pedrokarneiro"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-navy hover:bg-navy-hover dark:bg-slate-100 dark:hover:bg-white text-white dark:text-ink text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              href="https://www.linkedin.com/in/pedrocarneirojr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-hairline dark:border-slate-700 bg-canvas dark:bg-darkCanvas hover:border-navy/40 dark:hover:border-slate-500 text-ink dark:text-slate-100 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              <svg class="w-4 h-4 text-navy dark:text-slate-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <!-- Email Direct + Copy Convenience Group -->
+            <div class="inline-flex items-stretch rounded-lg border border-hairline dark:border-slate-700 bg-canvas dark:bg-darkCanvas overflow-hidden">
+              <a
+                href="mailto:pedrokarneiro@gmail.com"
+                class="inline-flex items-center gap-2.5 px-4 py-2.5 text-ink dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+              >
+                <svg class="w-4 h-4 text-navy dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>pedrokarneiro@gmail.com</span>
+              </a>
+
+              <button
+                type="button"
+                id="copy-email-btn"
+                data-email="pedrokarneiro@gmail.com"
+                aria-label="Copy email address to clipboard"
+                title="Copy email address"
+                class="inline-flex items-center justify-center px-3 border-l border-hairline dark:border-slate-700 text-muted dark:text-slate-400 hover:text-navy dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+              >
+                <svg id="copy-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <svg id="check-icon" class="w-4 h-4 hidden text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Phone (Italy) -->
+            <a
+              href="tel:+393926178636"
+              class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-hairline dark:border-slate-700 bg-canvas dark:bg-darkCanvas hover:border-navy/40 dark:hover:border-slate-500 text-ink dark:text-slate-100 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              <svg class="w-4 h-4 text-navy dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>+39 392 617 8636 (IT)</span>
+            </a>
+
+            <!-- WhatsApp -->
+            <a
+              href="https://wa.me/5562981532101"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-hairline dark:border-slate-700 bg-canvas dark:bg-darkCanvas hover:border-navy/40 dark:hover:border-slate-500 text-ink dark:text-slate-100 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-gold-accent"
+            >
+              <svg class="w-4 h-4 text-navy dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>WhatsApp +55 62 98153-2101</span>
+            </a>
+          </div>
+
+        
+          </div>
+
+          <!-- Inline Status Message for Clipboard Feedback (Accessible alternative to alert) -->
+          <p
+            id="copy-status"
+            role="status"
+            aria-live="polite"
+            class="mt-3 min-h-[1.25rem] font-mono text-xs text-emerald-700 dark:text-emerald-400 opacity-0 transition-opacity duration-200"
+          ></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL FOOTER                                                        -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairline dark:border-darkBorder bg-white/60 dark:bg-darkSurface/60">
+    <div
+      class="max-w-5xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted dark:text-slate-400"
+    >
+      <p>&copy; 2026 Pedro Carneiro Junior &bull; Built for GitHub Pages</p>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 font-medium text-muted dark:text-slate-400 hover:text-navy dark:hover:text-white transition-colors focus:outline-none focus-visible:underline"
+      >
+        <span>Back to top</span>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT: THEME, MOBILE NAV, PROJECT FILTER, CLIPBOARD      -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* -------------------------------------------------------------------
+       * 1. Dark / Light Theme Persistence & System Preference Listener
+       * ------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeToggleButtons = document.querySelectorAll('[data-theme-toggle]');
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          rootEl.classList.add('dark');
+        } else {
+          rootEl.classList.remove('dark');
+        }
+        themeToggleButtons.forEach(function (btn) {
+          btn.setAttribute(
+            'aria-label',
+            theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+        });
       }
-    </style>
-    <link rel="icon" type="image/x-icon" href="favicon_templar.ico">
-  </head>
-  <body onload="div1.click();">
-    <div id="div1" class="tab" onclick="openTab('tab1')">Home</div>
-    <div id="div2" class="tab" onclick="openTab('tab2')">About</div>
-    <!-- <div id="div3" class="tab" onclick="openTab('tab3')">Contact</div> -->
-    <div id="div4" class="tab" onclick="openTab('tab4')">IT Projects</div>
-    <div id="div5" class="tab" onclick="openTab('tab5')">Communication Projects</div>
-    <div id="div6" class="tab" onclick="openTab('tab6')">Educational Background</div>
-    <div id="tab1" class="tab-content active">
-      <!-- Home -->
-      <h2 style="text-align: left;">Pedro Carneiro Junior</h2>
-      <div w3-include-html="home.html"></div>
-    </div>
-    <div id="tab2" class="tab-content" style="display: none">
-      <!-- About Me -->
-      <h2>About Me</h2>
-      <div w3-include-html="about_me.html"></div>
-    </div>
-    <!-- <div id="tab3" class="tab-content" style="display: none"> -->
-    <!-- Contact Info -->
-    <!--   <h2>Contact Info</h2> -->
-    <!--   <div w3-include-html="contact_info.html"></div> -->
-    <!-- </div> -->
-    <div id="tab4" class="tab-content" style="display: none">
-      <!-- History of IT Projects -->
-      <h2>IT Projects</h2>
-      <div w3-include-html="projects_history.html"></div>
-    </div>
-    <div id="tab5" class="tab-content" style="display: none">
-      <!-- History of Communication Projects -->
-      <h2>Communication Projects</h2>
-      <div w3-include-html="wprojects_history.html"></div>
-    </div>
-    <div id="tab6" class="tab-content" style="display: none">
-      <!-- Educational Background -->
-      <h2>Educational Background</h2>
-      <div w3-include-html="education.html"></div>
-    </div>
-    <footer id="typing-footer"></footer>
-    <script>
-        const footer = document.getElementById('typing-footer');
-        var r_text = new Array ();
-        let i = 0;
-        initVars();
 
-        function initVars(){
-            r_text[0] = "'Some dashboards can bring huge value to the organization. Corporate performance management systems or balanced score cards can be great ways to tie an organization’s performance to its goals. However, this means that the organization has to clearly identify its goals and agree to measure them. Most of the work to create these systems is organizational and political. If you start with the dashboard first, you are starting at the wrong end of the animal.' - Joy Mundy, Warren Thorntwaite, and Ralph Kimball (Microsoft Data Warehouse Toolkit).";
-            r_text[1] = "'Without a corporate set of numbers, we have a bunch of talented singers singing different songs. We have Aretha Franklin singing soul, the Eagles singing classic rock, the Thompson Twins singing grunge and Celine Dion singing pop. And in the background, we have Dave Brubeck doing jazz accompanied by the Steve Miller Band doing “Jet Airliner.”  The problem is that these artists are all doing it at once and it sounds just terrible. It is a bunch of noise coming from very talented singers. What we need is a little coordination among these talented artists. We need for them to be singing from the same songbook and from the same page in that songbook. And that’s what a data warehouse does. That is the best way to understand the value that a data warehouse provides an organization.' - Bill Inmon (Management by Spreadsheet / BeyeNETWORK.com)";
-            r_text[2] = "'Dimensional models should be designed in collaboration with subject matter experts and data governance representatives from the business.' - Kimball Group (Kimball Dimensional Modeling Techniques, (KimballGroup.com / Kimball University)";
-            r_text[3] = "'Some people call this artificial intelligence, but the reality is this technology will enhance us. So instead of artificial intelligence, I think we'll augment our intelligence.' - Ginni Rometty";
-            r_text[4] = "'Self-education is, I firmly believe, the only kind of education there is.' - Isaac Asimov";
-            r_text[5] = "'The saddest aspect of life right now is that science gathers knowledge faster than society gathers wisdom.' - Isaac Asimov";
-            r_text[6] = "'In the twenty-first century, the robot will take the place which slave labor occupied in ancient civilization.' - Nikola Tesla";
-            r_text[7] = "'The human being is a self-propelled automaton entirely under the control of external influences. Willful and predetermined though they appear, his actions are governed not from within, but from without. He is like a float tossed about by the waves of a turbulent sea.' - Nikola Tesla";
-            r_text[8] = "'Their idols are silver and gold, the work of men’s hands.' - Psalms 115:4";
-            r_text[9] = "'What gets measured gets managed.' - Peter Drucker.";
-            r_text[10] = "'In the beginning there was the MACHINE the survival and the organization of the planet depend upon the MACHINE the future and the past depend upon the MACHINE... the past? but who wanted the MACHINE ?' - EMI [Automat (Romano Musumarra's and Claudio Gizzi's album), 1978]";
-
-            var idx = Math.floor(11*Math.random())
-            text = r_text[idx];
-            i = 0;
-        }
-
-        function typeText() {
-            if (i < text.length) {
-                footer.innerHTML += text.charAt(i);
-                i++;
-                setTimeout(typeText, Math.random() * 200);
-            }
-        }
-
-        document.getElementById("div1").addEventListener("click", function() {
-            initVars();
-            footer.innerHTML = "";
-            typeText();
-        });
-
-        document.getElementById("div2").addEventListener("click", function() {
-            initVars();
-            footer.innerHTML = "";
-            typeText();
-        });
-
-        document.getElementById("div3").addEventListener("click", function() {
-            initVars();
-            footer.innerHTML = "";
-            typeText();
-        });
-
-        document.getElementById("div4").addEventListener("click", function() {
-            initVars();
-            footer.innerHTML = "";
-            typeText();
-        });
-
-        document.getElementById("div6").addEventListener("click", function() {
-            initVars();
-            footer.innerHTML = "";
-            typeText();
-        });
-
-        typeText();
-    </script>
-
-    <script>
-      function openTab(tabName) {
-        var i, tabContent, tabLinks;
-        tabContent = document.getElementsByClassName("tab-content");
-        for (i = 0; i < tabContent.length; i++) {
-          tabContent[i].style.display = "none";
-        }
-        tabLinks = document.getElementsByClassName("tab");
-        for (i = 0; i < tabLinks.length; i++) {
-          tabLinks[i].classList.remove("active");
-        }
-        document.getElementById(tabName).style.display = "block";
-        event.currentTarget.classList.add("active");
-      }
-    </script>
-    <script>
-    function includeHTML() {
-      var z, i, elmnt, file, xhttp;
-      /* Loop through a collection of all HTML elements: */
-      z = document.getElementsByTagName("*");
-      for (i = 0; i < z.length; i++) {
-        elmnt = z[i];
-        /*search for elements with a certain atrribute:*/
-        file = elmnt.getAttribute("w3-include-html");
-        if (file) {
-          /* Make an HTTP request using the attribute value as the file name: */
-          xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function() {
-            if (this.readyState == 4) {
-              if (this.status == 200) {elmnt.innerHTML = this.responseText;}
-              if (this.status == 404) {elmnt.innerHTML = "Page not found.";}
-              /* Remove the attribute, and call this function once more: */
-              elmnt.removeAttribute("w3-include-html");
-              includeHTML();
-            }
+      themeToggleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isCurrentlyDark = rootEl.classList.contains('dark');
+          const nextTheme = isCurrentlyDark ? 'light' : 'dark';
+          applyTheme(nextTheme);
+          try {
+            localStorage.setItem('pcj-theme', nextTheme);
+          } catch (err) {
+            // Gracefully ignore storage errors in restricted environments
           }
-          xhttp.open("GET", file, true);
-          xhttp.send();
-          /* Exit the function: */
-          return;
+        });
+      });
+
+      // Keep in sync with OS theme changes if user has not set a manual preference
+      try {
+        const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (darkMediaQuery && darkMediaQuery.addEventListener) {
+          darkMediaQuery.addEventListener('change', function (event) {
+            if (!localStorage.getItem('pcj-theme')) {
+              applyTheme(event.matches ? 'dark' : 'light');
+            }
+          });
+        }
+      } catch (err) {
+        // Ignore if matchMedia listener is unavailable
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. Mobile Navigation Drawer Toggle
+       * ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+
+      function setMobileMenuState(isOpen) {
+        if (!mobileMenuBtn || !mobileDrawer) return;
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileMenuBtn.setAttribute(
+          'aria-label',
+          isOpen ? 'Close navigation menu' : 'Open navigation menu'
+        );
+        mobileDrawer.classList.toggle('hidden', !isOpen);
+        if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenuState(!isOpen);
+        });
+      }
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenuState(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          setMobileMenuState(false);
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 3. Interactive Project Category Filter
+       * ------------------------------------------------------------------- */
+      const filterButtons = document.querySelectorAll('.filter-pill');
+      const projectCards = document.querySelectorAll('.project-card');
+      const projectCountEl = document.getElementById('project-count');
+      const totalProjects = projectCards.length;
+
+      const activeClasses = [
+        'bg-navy',
+        'text-white',
+        'border-navy',
+        'dark:bg-slate-100',
+        'dark:text-ink',
+        'dark:border-slate-100',
+      ];
+
+      const inactiveClasses = [
+        'bg-white',
+        'text-muted',
+        'border-hairline',
+        'hover:border-navy/40',
+        'hover:text-ink',
+        'dark:bg-darkSurface',
+        'dark:text-slate-300',
+        'dark:border-slate-700',
+        'dark:hover:border-slate-500',
+        'dark:hover:text-white',
+      ];
+
+      function filterProjects(selectedCategory) {
+        let visibleCount = 0;
+
+        projectCards.forEach(function (card) {
+          const cardCategory = card.getAttribute('data-category');
+          const shouldShow =
+            selectedCategory === 'all' || cardCategory === selectedCategory;
+          card.classList.toggle('hidden', !shouldShow);
+          if (shouldShow) visibleCount += 1;
+        });
+
+        if (projectCountEl) {
+          projectCountEl.textContent =
+            'Showing ' +
+            visibleCount +
+            ' of ' +
+            totalProjects +
+            (visibleCount === 1 ? ' project' : ' projects');
         }
       }
-    }
-    </script>
-    <script>
-    includeHTML();
-    </script>
-  </body>
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          const category = button.getAttribute('data-filter') || 'all';
+
+          filterButtons.forEach(function (btn) {
+            const isActive = btn === button;
+            btn.setAttribute('aria-pressed', String(isActive));
+
+            if (isActive) {
+              btn.classList.remove.apply(btn.classList, inactiveClasses);
+              btn.classList.add.apply(btn.classList, activeClasses);
+            } else {
+              btn.classList.remove.apply(btn.classList, activeClasses);
+              btn.classList.add.apply(btn.classList, inactiveClasses);
+            }
+          });
+
+          filterProjects(category);
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 4. Active Section Highlighting in Desktop Navbar (IntersectionObserver)
+       * ------------------------------------------------------------------- */
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+      const sections = document.querySelectorAll('main section[id]');
+
+      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const activeId = entry.target.getAttribute('id');
+                navLinks.forEach(function (link) {
+                  const isMatch = link.getAttribute('data-nav-link') === activeId;
+                  link.classList.toggle('text-navy', isMatch);
+                  link.classList.toggle('dark:text-white', isMatch);
+                  link.classList.toggle('font-semibold', isMatch);
+                });
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 }
+        );
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. Copy Email to Clipboard (iframe-safe execCommand fallback)
+       * ------------------------------------------------------------------- */
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyIcon = document.getElementById('copy-icon');
+      const checkIcon = document.getElementById('check-icon');
+      const copyStatus = document.getElementById('copy-status');
+      let copyResetTimer = null;
+
+      function copyTextSafely(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const succeeded = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return succeeded;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const email = copyBtn.getAttribute('data-email') || 'pedrokarneiro@gmail.com';
+          const copied = copyTextSafely(email);
+
+          if (copyStatus) {
+            copyStatus.textContent = copied
+              ? 'Copied ' + email + ' to clipboard.'
+              : 'Email address: ' + email;
+            copyStatus.classList.remove('opacity-0');
+            copyStatus.classList.add('opacity-100');
+          }
+
+          if (copied && copyIcon && checkIcon) {
+            copyIcon.classList.add('hidden');
+            checkIcon.classList.remove('hidden');
+          }
+
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            if (copyIcon && checkIcon) {
+              copyIcon.classList.remove('hidden');
+              checkIcon.classList.add('hidden');
+            }
+            if (copyStatus) {
+              copyStatus.classList.remove('opacity-100');
+              copyStatus.classList.add('opacity-0');
+            }
+          }, 2600);
+        });
+      }
+    });
+  </script>
+</body>
 </html>
